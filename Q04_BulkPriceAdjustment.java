@@ -1,23 +1,8 @@
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
-/**
- * Question 4: Bulk Price Adjustment with Parallel Prefix
- * Computes cumulative portfolio balances from an initial capital amount and
- * an array of daily percentage multipliers.
- */
 public class Q04_BulkPriceAdjustment {
 
-    /**
-     * Computes daily cumulative balances where index {@code i} equals
-     * {@code initialCapital * factors[0] * ... * factors[i]}.
-     * Does not mutate the input {@code factors} array.
-     *
-     * @param initialCapital starting portfolio value (must be finite)
-     * @param factors        daily multipliers (all entries must be finite)
-     * @return cumulative daily balances array
-     * @throws IllegalArgumentException if inputs are null or contain non-finite values
-     */
     public static double[] computeDailyBalances(double initialCapital, double[] factors) {
         if (!Double.isFinite(initialCapital)) {
             throw new IllegalArgumentException("initialCapital must be finite: " + initialCapital);
@@ -44,9 +29,7 @@ public class Q04_BulkPriceAdjustment {
         return balances;
     }
 
-    /**
-     * Formats computed balances as currency strings using {@link Arrays#stream(double[])}.
-     */
+ 
     public static String formatBalances(double[] balances) {
         return Arrays.stream(balances)
                 .mapToObj(val -> String.format("$%.2f", val))

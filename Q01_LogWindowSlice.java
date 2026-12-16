@@ -7,8 +7,7 @@ public class Q01_LogWindowSlice {
         if (samples == null || start < 0 || start > end) {
             throw new IllegalArgumentException(
                     "Invalid window bounds: start=" + start + ", end=" + end);
-        }
-       
+        }       
         if (start >= samples.length) {
             return new double[end - start];
         }

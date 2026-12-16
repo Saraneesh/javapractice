@@ -1,22 +1,9 @@
 import java.util.Arrays;
 import java.util.Comparator;
 
-/**
- * Question 2: Case-Insensitive Leaderboard Tie-Breaker
- * Sorts player handles in place by descending score, breaking ties alphabetically
- * (case-insensitive) without mutating the scores array.
- */
+
 public class Q02_LeaderboardTieBreaker {
 
-    /**
-     * Sorts {@code players} in place by descending {@code scores[i]},
-     * breaking score ties using case-insensitive alphabetical order.
-     * The {@code scores} array is never mutated.
-     *
-     * @param players player handles array (reordered in place)
-     * @param scores  corresponding player scores (unmodified)
-     * @throws IllegalArgumentException if arrays are null or have unequal lengths
-     */
     public static void rankPlayers(String[] players, int[] scores) {
         if (players == null || scores == null || players.length != scores.length) {
             throw new IllegalArgumentException("players and scores must be non-null and of equal length");
@@ -28,11 +15,11 @@ public class Q02_LeaderboardTieBreaker {
         }
 
         Comparator<Integer> leaderboardOrder = (i, j) -> {
-            int scoreCmp = Integer.compare(scores[j], scores[i]); // descending score
+            int scoreCmp = Integer.compare(scores[j], scores[i]); e
             if (scoreCmp != 0) {
                 return scoreCmp;
             }
-            return players[i].compareToIgnoreCase(players[j]); // case-insensitive tie-break
+            return players[i].compareToIgnoreCase(players[j]); 
         };
 
         Arrays.sort(indices, leaderboardOrder);

@@ -19,7 +19,7 @@ class PermanentEmployee extends Employee {
         basicSalary = basic;
     }
     @Override
-    private double calculateSalary() {
+    protected  double calculateSalary() {
         double hra = basicSalary * 0.20;
         double da = basicSalary * 0.10;
 
@@ -55,7 +55,7 @@ class Intern extends Employee {
         return 12000;
     }
 }
-public class Main {
+public class methodoverriding1 {
     public static void main(String[] args) {
 
         Employee e;
